@@ -52,7 +52,7 @@ async def create_kb(
     if os.path.exists(kb_path):
         raise HTTPException(status_code=400, detail="知识库已经存在")
     
-    doc = Document(page_content="csg is gay", metadata={})
+    doc = Document(page_content="初始化知识库", metadata={})
 
     vector_store = FAISS.from_documents([doc], embedding_model, normalize_L2=True)
     ids = list(vector_store.docstore._dict.keys())
